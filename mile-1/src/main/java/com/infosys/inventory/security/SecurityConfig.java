@@ -36,6 +36,7 @@ public class SecurityConfig {
                     "/auth/login",
                     "/h2-console/**"
                 ).permitAll()
+                .requestMatchers("/stocks").hasRole("TRAINER")                 
                 .anyRequest().authenticated()
             )
 
@@ -47,4 +48,5 @@ public class SecurityConfig {
 
         return http.build();
     }
+
 }
